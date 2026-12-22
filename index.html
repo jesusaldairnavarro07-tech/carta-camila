@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carta para Camila</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ece7df;
+      --paper: #faf6f0;
+      --ink: #3c2f36;
+      --muted: #75626c;
+      --accent: #8f3b62;
+      --accent-soft: #f3dce7;
+      --tape: rgba(235, 224, 204, 0.88);
+      --border: #e6dcd2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 14px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Lora", Georgia, serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sheet {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 36px 24px 34px;
+      box-shadow: 0 14px 38px rgba(45, 32, 38, 0.14);
+      border: 1px solid var(--border);
+    }
+
+    .tape-top {
+      width: 112px;
+      height: 26px;
+      background: var(--tape);
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .stamp {
+      width: 78px;
+      height: 62px;
+      margin: 0 auto 10px;
+      border: 2px dashed #c8a8b8;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: #fff;
+    }
+
+    .eyebrow {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .script {
+      font-family: "Caveat", cursive;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .greeting {
+      font-size: 36px;
+      margin: 0 0 8px;
+    }
+
+    .lead-question {
+      font-size: 27px;
+      margin: 0 0 22px;
+    }
+
+    p {
+      font-size: 15.5px;
+      line-height: 1.72;
+      margin: 0 0 16px;
+    }
+
+    .date-box {
+      margin: 26px 0;
+      padding: 20px 16px;
+      background: #fdf6f9;
+      border: 1.5px dashed #dfb8ca;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .date-box .label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .date-box .title {
+      font-family: "Caveat", cursive;
+      font-size: 32px;
+      color: var(--accent);
+      margin: 4px 0 2px;
+    }
+
+    .date-box .since {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .counter-item {
+      background: #fff;
+      border: 1px solid #eed9e3;
+      border-radius: 8px;
+      padding: 8px 6px;
+    }
+
+    .counter-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .counter-unit {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      margin-top: 12px;
+      background: transparent;
+      border: 1px solid #d5a7bc;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 26px 0;
+    }
+
+    .polaroid {
+      position: relative;
+      background: #fff;
+      padding: 10px 10px 14px;
+      border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(45, 32, 38, 0.1);
+      border: 1px solid #eee5dc;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.2deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.2deg); }
+
+    .polaroid .tape {
+      width: 62px;
+      height: 15px;
+      background: var(--tape);
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+      background: #f4e6ec;
+    }
+
+    .caption {
+      font-family: "Caveat", cursive;
+      font-size: 20px;
+      line-height: 1.2;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 9px;
+    }
+
+    .sticky-note {
+      margin: 22px 0;
+      padding: 16px;
+      background: var(--accent-soft);
+      border-radius: 6px;
+      transform: rotate(-0.8deg);
+      font-family: "Caveat", cursive;
+      font-size: 23px;
+      line-height: 1.28;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .signature {
+      font-family: "Caveat", cursive;
+      font-size: 32px;
+      color: var(--accent);
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .music-card {
+      margin-top: 26px;
+      padding: 18px 16px;
+      background: #fff;
+      border: 1px solid #ead8e1;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .music-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: "Caveat", cursive;
+      font-size: 20px;
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .music-title {
+      font-family: "Caveat", cursive;
+      font-size: 30px;
+      color: var(--accent);
+      margin: 2px 0 12px;
+    }
+
+    .music-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-link.secondary {
+      background: #f7edf2;
+      color: var(--accent);
+      border: 1px solid #dfb8ca;
+    }
+
+    .reply-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="tape-top"></div>
+    <div class="stamp">💌</div>
+    <div class="eyebrow">Una carta para conservar</div>
+
+    <h1 class="script greeting">Camila,</h1>
+    <p class="script lead-question">¿Recuerdas la primera vez que te conocí, cuando te pedí que seas mi novia el mismo día de conocernos y al siguiente día me dijiste que sí?</p>
+
+    <p><strong>Camila,</strong></p>
+    <p>Aún recuerdo la primera vez que te conocí, no recordaré la fecha exacta, pero sí recuerdo cómo te pedí que fueses mi novia, y sin tenerme fe al siguiente día me dijiste que SÍ, un sí que me cambió la vida por completo, un SÍ que me mejoró la vida x10.</p>
+    <p>Desde ese día me has hecho el chico más feliz del mundo. Tal vez en años pasados nos hemos separado por un tiempo sin razón, tal vez hemos discutido, tal vez hemos pasado por mil cosas y momentos difíciles, pero a pesar de todo estamos juntos, como todo empezó; a pesar de todo nos seguimos amando y queriendo como el primer día e incluso más.</p>
+
+    <section class="date-box">
+      <div class="label">Una fecha especial</div>
+      <div class="title">Juntos desde</div>
+      <div class="since">19/11/25</div>
+      <div class="counter-grid" id="counterGrid">
+        <div class="counter-item"><div class="counter-num" id="cYears">1</div><div class="counter-unit">años</div></div>
+        <div class="counter-item"><div class="counter-num" id="cMonths">1</div><div class="counter-unit">meses</div></div>
+        <div class="counter-item"><div class="counter-num" id="cDays">32</div><div class="counter-unit">días</div></div>
+        <div class="counter-item"><div class="counter-num" id="cHours">0</div><div class="counter-unit">horas</div></div>
+        <div class="counter-item"><div class="counter-num" id="cMinutes">0</div><div class="counter-unit">minutos</div></div>
+        <div class="counter-item"><div class="counter-num" id="cSeconds">0</div><div class="counter-unit">segundos</div></div>
+      </div>
+      <button class="toggle-btn" type="button" id="toggleMode">Ver referencia fija (1 año y 1 mes)</button>
+    </section>
+
+    <section class="gallery">
+      <article class="polaroid">
+        <div class="tape"></div>
+        <img src="59291.jpg" alt="Foto 1 Camila" />
+        <div class="caption">una de las primeras fotos del amor de mi vida 💘 que pude tener</div>
+      </article>
+      <article class="polaroid">
+        <div class="tape"></div>
+        <img src="59292.jpg" alt="Foto 2 Camila" />
+        <div class="caption">qué hermosa mi chica perfectaaa 💘</div>
+      </article>
+      <article class="polaroid">
+        <div class="tape"></div>
+        <img src="59294.jpg" alt="Foto 3 Camila" />
+        <div class="caption">Y aquí, la personita que le da color y sentido a mi vida desde hace 8 años</div>
+      </article>
+      <article class="polaroid">
+        <div class="tape"></div>
+        <img src="59295.jpg" alt="Foto 4 Camila" />
+        <div class="caption">Feliz de que hayas terminado una linda etapa, y empezado una etapa nueva donde sé que cumplirás todas tus metas y sueños</div>
+      </article>
+    </section>
+
+    <div class="sticky-note">
+      TE AMO MUCHO MI CHICA PERFECTA 💘, AMOR DE MI VIDA 💘, MI CELOSA 💘, MI ENOJONA 💘, MI AMOR 💘, MI VIDA 💘.
+    </div>
+
+    <p>Desde el día que te conocí he tenido compañía para absolutamente todo: para cuando la he pasado mal, cuando la he pasado bien, cuando he estado triste, cuando he estado feliz, para recibir Navidad, para recibir mi cumpleaños, para recibir nuestro aniversario; siempre has estado ahí en todo momento, nunca me has soltado la mano.</p>
+    <p>Gracias por siempre apoyarme en todo momento, gracias por ser la novia que eres, por ser la chica que eres, por ser esa personita que alegra mis días, que me quita el cansancio cuando llego del trabajo; con un solo mensaje me haces sentir mil cosas lindas. Gracias por amarme, por quererme, por estar junto a mí, gracias por ser mi novia y por aparecer en mi vida y nunca más haberte ido a pesar de las dificultades que han existido en todos estos años.</p>
+    <p>Tal vez no escriba como un gran escritor, tal vez no sea un poeta de película o de alguna serie, pero sé lo que siento y todo lo que te digo cada día y lo que te digo aquí, lo digo y te lo escribo desde el fondo de mi corazón, con mucho amor y cariño. Te volvería a elegir una y mil veces, te elegiría en esta y en mil vidas más, siempre voy a querer que seas tú la que esté a mi lado, volvería a elegir ese día que te conocí, te volvería a preguntar si quisieras ser mi novia, volvería a decirte te amo una y mil veces más sin cansarme. Sé que ahora estamos muy chicos para planear cosas y aparte existe la distancia, pero te prometo que en un futuro no muy lejano, la distancia dejará de existir y los planes que tengamos tú y yo en mente se volverán metas y objetivos que con amor, cariño, fe y con ayuda de Dios podremos cumplir. Solo quiero un futuro contigo, no necesito a nadie más, tú eres mi felicidad y solo quiero que el resto de mi vida sea a tu lado, con mucha felicidad y amor. No soy el mejor chico del mundo, pero estoy dispuesto sin dudarlo a darlo todo por ti, a levantarme si me caigo para que no te falte nada, a hacer mil sacrificios para que lo tengas todo. Estoy dispuesto a hacer cualquier cosa por ti porque eres el amor de mi vida 💘, y con esfuerzo y humildad en un futuro trataré de mil maneras que nunca te falte amor, ni cariño, ni nada. Te amo mucho mi vida 💘, me haces el chico más feliz del universo y ya verás que en un futuro todo esto que hemos construido en estos 8 años siendo amigos y en este año y un mes que hemos cumplido de novios antes de ayer solo será la base de todo lo lindo y hermoso que nos espera por delante. TE AMO AMOR DE MI VIDA 💘 MI CHICA PERFECTA 💘.</p>
+
+    <div class="signature">Con amor y cariño, JESÚS</div>
+
+    <section class="music-card">
+      <div class="music-badge">para escuchar con el corazón</div>
+      <div class="music-title">M.A.I. - Milo J</div>
+      <div class="music-links">
+        <a class="btn-link" href="https://open.spotify.com/search/M.A.I.%20Milo%20J" target="_blank" rel="noopener">Abrir en Spotify</a>
+        <a class="btn-link secondary" href="https://www.youtube.com/results?search_query=M.A.I.+Milo+J" target="_blank" rel="noopener">Abrir en YouTube</a>
+      </div>
+    </section>
+
+    <button class="reply-btn" type="button" id="replyBtn">Responder a Jesús</button>
+    <div class="footer-note" id="replyStatus">Hecho con cariño para Camila</div>
+  </main>
+
+  <script>
+    const startDate = new Date(2025, 10, 19, 0, 0, 0);
+    let fixedMode = false;
+
+    function updateCounter() {
+      const yearsEl = document.getElementById("cYears");
+      const monthsEl = document.getElementById("cMonths");
+      const daysEl = document.getElementById("cDays");
+      const hoursEl = document.getElementById("cHours");
+      const minsEl = document.getElementById("cMinutes");
+      const secsEl = document.getElementById("cSeconds");
+
+      if (fixedMode) {
+        yearsEl.textContent = "1";
+        monthsEl.textContent = "1";
+        daysEl.textContent = "397";
+        hoursEl.textContent = "9.529";
+        minsEl.textContent = "571.747";
+        secsEl.textContent = "34.304.820";
+        return;
+      }
+
+      const now = new Date();
+      const diffMs = Math.max(0, now - startDate);
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const totalDays = Math.floor(totalHours / 24);
+
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+
+      if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
+
+      yearsEl.textContent = Math.max(0, years);
+      monthsEl.textContent = Math.max(0, months);
+      daysEl.textContent = totalDays;
+      hoursEl.textContent = totalHours.toLocaleString("es-PE");
+      minsEl.textContent = totalMinutes.toLocaleString("es-PE");
+      secsEl.textContent = totalSeconds.toLocaleString("es-PE");
+    }
+
+    document.getElementById("toggleMode").addEventListener("click", (e) => {
+      fixedMode = !fixedMode;
+      e.target.textContent = fixedMode ? "Ver contador en vivo" : "Ver referencia fija (1 año y 1 mes)";
+      updateCounter();
+    });
+
+    document.getElementById("replyBtn").addEventListener("click", async () => {
+      const msg = "Te amo Jesús ❤️ acabo de leer tu carta para mí.";
+      const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      try {
+        if (navigator.clipboard) await navigator.clipboard.writeText(msg);
+      } catch (_) {}
+      document.getElementById("replyStatus").textContent = "Mensaje copiado. Abriendo WhatsApp...";
+      window.open(url, "_blank", "noopener");
+    });
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
